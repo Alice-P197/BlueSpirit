@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="蓝灵 BlueSpirit 安装说明：Windows 完整安装版下载校验、安装步骤、目录结构、数据位置、卸载方式与常见网络问题排查。">
+  <meta name="description" content="蓝灵 BlueSpirit 安装说明：Windows 完整离线安装包校验、安装步骤、目录结构、数据位置与卸载。">
   <meta name="theme-color" content="#2f6bff">
   <title>安装说明 · 蓝灵 BlueSpirit</title>
   <link rel="icon" href="images/bluespirit.ico">
@@ -77,7 +77,7 @@
       <div class="container">
         <div class="eyebrow"><span class="status-dot"></span> BLUE SPIRIT 1.4.1 · WINDOWS</div>
         <h1>安装说明</h1>
-        <p>蓝灵提供 Windows 完整离线安装版。安装包已带独立 Python 运行时、Qt、Optiland 光学计算引擎与科学计算依赖，安装时不需要联网，不改动系统 Python，也不需要管理员权限。</p>
+        <p>Windows 完整离线安装包，已含独立 Python、Qt、Optiland 与科学计算依赖；安装无需联网，不修改系统 Python，不需要管理员权限。</p>
         <div class="guide-badges">
           <span>Windows 10 / 11 64 位</span>
           <span>运行时随包，安装无需联网</span>
@@ -111,12 +111,12 @@
         <div>
           <section class="guide-step" id="download">
             <h2><span>1</span>下载与校验</h2>
-            <p>从官网或 Release 页面下载完整安装包。安装包已带运行时，安装时无需再下载依赖。</p>
+            <p>从官网或 Release 页面下载完整安装包，安装时无需再下载依赖。</p>
             <div class="guide-card">
               <h3>安装包信息</h3>
               <table class="guide-table">
                 <tr><th>文件名</th><td><code>BlueSpirit-Setup.exe</code></td></tr>
-                <tr><th>文件大小</th><td>316,084,793 字节（301 MiB）</td></tr>
+                <tr><th>文件大小</th><td>315,867,675 字节（301 MiB）</td></tr>
                 <tr><th>适用系统</th><td>Windows 10 / 11 64 位</td></tr>
                 <tr><th>安装权限</th><td>当前用户，无需管理员权限</td></tr>
                 <tr><th>下载直链</th><td><code>https://github.com/Alice-P197/BlueSpirit/releases/latest/download/BlueSpirit-Setup.exe</code></td></tr>
@@ -141,12 +141,12 @@ Get-FileHash -Algorithm SHA256 .\BlueSpirit-Setup.exe</pre>
               <ol class="guide-list">
                 <li><strong>欢迎页</strong>：确认安装器版本，点击下一步。</li>
                 <li><strong>选择安装目录</strong>：默认为 <code>%LOCALAPPDATA%\BlueSpirit</code>，可直接使用或改为其他目录。</li>
-                <li><strong>安装过程</strong>：安装器会释放程序文件、独立 Python 运行时、Qt、Optiland 0.6.1 与科学计算依赖。运行时已经随包提供，安装过程不需要联网。</li>
+                <li><strong>安装过程</strong>：安装器释放程序文件、独立 Python 运行时、Qt、Optiland 0.6.1 与科学计算依赖，全程无需联网。</li>
                 <li><strong>完成页</strong>：可勾选立即启动蓝灵，桌面与开始菜单会同时创建快捷方式。</li>
               </ol>
             </div>
             <div class="guide-note">
-              安装包在构建阶段完成运行库校验；安装时只做文件释放与快捷方式创建。首次启动不再下载 Python 或 pip 依赖。
+              安装包在构建阶段完成运行库校验；安装时仅释放文件并创建快捷方式。首次启动不下载 Python 或 pip 依赖。
             </div>
             <div class="guide-card">
               <h3>静默安装（可选）</h3>
@@ -165,13 +165,13 @@ Get-FileHash -Algorithm SHA256 .\BlueSpirit-Setup.exe</pre>
               <li>直接运行 <code>%LOCALAPPDATA%\BlueSpirit\App\BlueSpirit.exe</code>。</li>
             </ul>
             <div class="guide-note">
-              首次启动会创建数据目录、镜头库索引与默认工作区，主镜头库共 1,000 条会在打开镜头库时全部载入，其中已验证可用的条目直接恢复缓存，其余条目按需实例化。
+              首次启动创建数据目录、镜头库索引与默认工作区。主镜头库 1,000 条在打开镜头库时载入，可用条目直接恢复缓存，其余按需实例化。
             </div>
           </section>
 
           <section class="guide-step" id="layout">
             <h2><span>4</span>目录与数据</h2>
-            <p>蓝灵的程序文件、运行环境与用户数据分开放置，卸载程序不会影响用户数据。</p>
+            <p>程序文件、运行环境与用户数据分开存放；卸载不会删除用户数据。</p>
             <div class="guide-card">
               <h3>安装目录（默认）</h3>
               <table class="guide-table">
@@ -183,7 +183,7 @@ Get-FileHash -Algorithm SHA256 .\BlueSpirit-Setup.exe</pre>
                 <tr><td><code>%TEMP%\Setup Log*.txt</code></td><td>Inno Setup 安装日志（如启用）</td></tr>
                 <tr><td><code>%LOCALAPPDATA%\BlueSpirit\unins000.exe</code></td><td>卸载程序</td></tr>
               </table>
-              <p>安装完成后整体占用约 1.4 GiB，其中绝大多数来自 Qt、VTK 与科学计算运行时。</p>
+              <p>安装后占用约 1.4 GiB，主要来自 Qt、VTK 与科学计算运行时。</p>
             </div>
             <div class="guide-card">
               <h3>用户数据目录</h3>
@@ -197,7 +197,7 @@ Get-FileHash -Algorithm SHA256 .\BlueSpirit-Setup.exe</pre>
 
           <section class="guide-step" id="model">
             <h2><span>5</span>模型服务配置</h2>
-            <p>蓝灵不内置任何 API Key。使用 AI 对话与设计 Agent 时，需要在设置中添加一个 OpenAI 兼容的模型服务商。</p>
+            <p>蓝灵不内置 API Key。使用 AI 对话与设计 Agent 前，在设置中添加 OpenAI 兼容的模型服务商。</p>
             <div class="guide-card">
               <h3>配置要点</h3>
               <ul class="guide-list">
@@ -210,14 +210,14 @@ Get-FileHash -Algorithm SHA256 .\BlueSpirit-Setup.exe</pre>
 
           <section class="guide-step" id="uninstall">
             <h2><span>6</span>卸载</h2>
-            <p>提供三种卸载入口，任选其一即可：</p>
+            <p>三种卸载入口：</p>
             <ul class="guide-list">
               <li>开始菜单 <code>BlueSpirit</code> 分组中的<strong>「卸载蓝灵」</strong>。</li>
               <li>运行 <code>%LOCALAPPDATA%\BlueSpirit\Uninstall.exe</code>。</li>
               <li>Windows 设置 → 应用 → 已安装的应用 → <strong>蓝灵 BlueSpirit</strong> → 卸载。</li>
             </ul>
             <div class="guide-note warn">
-              卸载会移除程序文件、快捷方式与独立运行环境，但不会删除 <code>%APPDATA%\BlueSpirit</code> 中的任务、报告与镜头版本数据。如需彻底清理，可手动删除该目录。
+              卸载移除程序文件、快捷方式与独立运行环境，不删除 <code>%APPDATA%\BlueSpirit</code> 中的任务、报告与镜头版本数据。彻底清理可手动删除该目录。
             </div>
           </section>
 
@@ -225,41 +225,41 @@ Get-FileHash -Algorithm SHA256 .\BlueSpirit-Setup.exe</pre>
             <h2><span>7</span>常见问题</h2>
 
             <div class="guide-card">
-              <h3>安装过程中提示网络错误</h3>
-              <p>安装依赖下载失败时，安装器会自动重试并切换镜像。如果多次尝试仍失败，请检查是否可以访问 <code>python.org</code>、<code>bootstrap.pypa.io</code>、<code>pypi.tuna.tsinghua.edu.cn</code> 与 <code>pypi.org</code>。公司代理或安全软件拦截 HTTPS 也会导致下载中断，此时可在系统设置中放行上述站点后重新运行安装包。</p>
+              <h3>安装需要联网吗？</h3>
+              <p>不需要。安装包已含全部运行时与依赖，安装过程只释放本地文件。</p>
             </div>
 
             <div class="guide-card">
               <h3>在哪里查看安装日志</h3>
-              <p>日志位于安装目录下的 <code>Setup\install.log</code>，其中记录了每一次下载、每一次镜像切换以及最终的校验结果。若你选择了自定义安装目录，日志同样位于该目录的 <code>Setup</code> 子目录中。</p>
+              <p>安装时使用 <code>/LOG</code> 参数可生成日志，默认位于 <code>%TEMP%</code>。</p>
             </div>
 
             <div class="guide-card">
               <h3>安装中断后如何继续</h3>
-              <p>直接重新运行安装包即可。已下载的 Python 运行时缓存在临时目录的 <code>BlueSpirit-Downloads</code> 中，pip 也会复用本地缓存，重装时通常会明显更快。</p>
+              <p>重新运行安装包即可，安装器会覆盖未完成的文件。</p>
             </div>
 
             <div class="guide-card">
               <h3>安装时被安全软件拦截</h3>
-              <p>安装包包含独立运行时的释放与依赖安装行为，部分安全软件会将其判定为可疑程序。请将安装包加入白名单后重新运行，或从官网重新下载最新版本。</p>
+              <p>安装包会释放独立运行时，部分安全软件可能标记为可疑程序。将安装包加入白名单，或从官网重新下载后重试。</p>
             </div>
 
             <div class="guide-card">
               <h3>启动时没有反应或闪退</h3>
-              <p>可在命令提示符中运行入口脚本查看真实报错：</p>
+              <p>在命令提示符中运行入口程序查看报错：</p>
               <pre class="guide-code" style="margin-bottom:0">"%LOCALAPPDATA%\BlueSpirit\App\BlueSpirit.exe"</pre>
             </div>
 
             <div class="guide-card">
               <h3>浏览器控制功能无法连接</h3>
-              <p>浏览器控制通过本机调试端口连接已启动的浏览器。若端口被占用，可在设置中调整浏览器端口后重试。</p>
+              <p>浏览器控制通过本机调试端口连接已启动的浏览器；端口被占用时，可在设置中调整后重试。</p>
             </div>
           </section>
 
           <div class="guide-next">
             <div>
               <h3>安装完成后，开始你的第一次光学设计</h3>
-              <p>蓝灵提供镜头设计中心与独立的光场调控模块，两者都可由设计 Agent 直接调度。</p>
+              <p>镜头设计中心与独立光场调控模块均可由设计 Agent 调度。</p>
             </div>
             <a class="button button-white button-large" href="index.html#features">了解产品能力</a>
           </div>
@@ -273,7 +273,7 @@ Get-FileHash -Algorithm SHA256 .\BlueSpirit-Setup.exe</pre>
       <div><a class="brand footer-brand" href="index.html"><span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span><span class="brand-name">蓝灵 <small>BLUE SPIRIT</small></span></a><p>面向光学设计与光场调控的 AI 工作台。</p></div>
       <div class="footer-links"><div><strong>产品</strong><a href="index.html#features">产品能力</a><a href="index.html#optics">光学设计</a><a href="index.html#field">光场调控</a></div><div><strong>资源</strong><a href="https://github.com/Alice-P197/BlueSpirit" target="_blank" rel="noopener">GitHub 仓库</a><a href="https://github.com/Alice-P197/BlueSpirit/releases/latest" target="_blank" rel="noopener">最新 Release</a><a href="index.html#faq">常见问题</a></div><div><strong>下载</strong><a href="install.html">安装说明</a><a href="https://github.com/Alice-P197/BlueSpirit/releases/latest/download/BlueSpirit-Setup.exe">Windows 安装包</a></div></div>
     </div>
-    <div class="container footer-bottom"><span>© 2026 BlueSpirit. All rights reserved.</span><span>Designed for optical innovation.</span></div>
+    <div class="container footer-bottom"><span>© 2026 BlueSpirit. All rights reserved.</span><span>Windows 10 / 11 x64</span></div>
   </footer>
   <script src="script.js"></script>
 </body>
