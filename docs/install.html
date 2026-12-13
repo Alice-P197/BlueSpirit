@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="蓝灵 BlueSpirit 安装说明：Windows 在线安装版下载校验、安装步骤、目录结构、数据位置、卸载方式与常见网络问题排查。">
+  <meta name="description" content="蓝灵 BlueSpirit 安装说明：Windows 完整安装版下载校验、安装步骤、目录结构、数据位置、卸载方式与常见网络问题排查。">
   <meta name="theme-color" content="#2f6bff">
   <title>安装说明 · 蓝灵 BlueSpirit</title>
   <link rel="icon" href="images/bluespirit.ico">
@@ -75,14 +75,14 @@
   <main id="main">
     <section class="guide-hero">
       <div class="container">
-        <div class="eyebrow"><span class="status-dot"></span> BLUE SPIRIT 1.3.1 · WINDOWS</div>
+        <div class="eyebrow"><span class="status-dot"></span> BLUE SPIRIT 1.4.1 · WINDOWS</div>
         <h1>安装说明</h1>
-        <p>蓝灵提供 Windows 在线安装版。安装器会在你的用户目录下配置一套完全独立的 Python 运行环境与光学计算引擎，然后自动完成部署，全程不改动系统 Python，也不需要管理员权限。</p>
+        <p>蓝灵提供 Windows 完整离线安装版。安装包已带独立 Python 运行时、Qt、Optiland 光学计算引擎与科学计算依赖，安装时不需要联网，不改动系统 Python，也不需要管理员权限。</p>
         <div class="guide-badges">
           <span>Windows 10 / 11 64 位</span>
-          <span>安装过程需要联网</span>
+          <span>运行时随包，安装无需联网</span>
           <span>无需管理员权限</span>
-          <span>独立 Python 3.13.12</span>
+          <span>独立 Python 运行时（随包）</span>
           <span>Optiland 0.6.1 光学引擎</span>
         </div>
         <div class="guide-actions">
@@ -111,12 +111,12 @@
         <div>
           <section class="guide-step" id="download">
             <h2><span>1</span>下载与校验</h2>
-            <p>从官网或 Release 页面下载在线安装包。安装包本身只包含蓝灵程序、界面资源与镜头库，因此体积很小。</p>
+            <p>从官网或 Release 页面下载完整安装包。安装包已带运行时，安装时无需再下载依赖。</p>
             <div class="guide-card">
               <h3>安装包信息</h3>
               <table class="guide-table">
                 <tr><th>文件名</th><td><code>BlueSpirit-Setup.exe</code></td></tr>
-                <tr><th>文件大小</th><td>1,897,414 字节（1.81 MiB）</td></tr>
+                <tr><th>文件大小</th><td>316,084,793 字节（301 MiB）</td></tr>
                 <tr><th>适用系统</th><td>Windows 10 / 11 64 位</td></tr>
                 <tr><th>安装权限</th><td>当前用户，无需管理员权限</td></tr>
                 <tr><th>下载直链</th><td><code>https://github.com/Alice-P197/BlueSpirit/releases/latest/download/BlueSpirit-Setup.exe</code></td></tr>
@@ -124,8 +124,8 @@
             </div>
             <div class="guide-hash">
               <span>SHA256</span>
-              <code id="sha256">23B56F8C138C54844E5D4641DC148AC2E346B6971AE2D641FADC13757B2D9791</code>
-              <button class="copy-button" type="button" data-copy="23B56F8C138C54844E5D4641DC148AC2E346B6971AE2D641FADC13757B2D9791">复制校验值</button>
+              <code id="sha256">9275A4258CC561325D1572CA755024D109D1D50F6160BFE61EF2989A050D8084</code>
+              <button class="copy-button" type="button" data-copy="9275A4258CC561325D1572CA755024D109D1D50F6160BFE61EF2989A050D8084">复制校验值</button>
             </div>
             <p>下载后可在 PowerShell 中校验文件是否完整：</p>
             <pre class="guide-code"><span class="cm"># 校验安装包完整性</span>
@@ -141,18 +141,18 @@ Get-FileHash -Algorithm SHA256 .\BlueSpirit-Setup.exe</pre>
               <ol class="guide-list">
                 <li><strong>欢迎页</strong>：确认安装器版本，点击下一步。</li>
                 <li><strong>选择安装目录</strong>：默认为 <code>%LOCALAPPDATA%\BlueSpirit</code>，可直接使用或改为其他目录。</li>
-                <li><strong>安装过程</strong>：安装器会依次完成程序文件释放、独立 Python 运行时配置、pip 准备，以及 PySide6、Optiland 0.6.1 与科学计算依赖的安装。这一步需要联网，耗时取决于网络状况。</li>
+                <li><strong>安装过程</strong>：安装器会释放程序文件、独立 Python 运行时、Qt、Optiland 0.6.1 与科学计算依赖。运行时已经随包提供，安装过程不需要联网。</li>
                 <li><strong>完成页</strong>：可勾选立即启动蓝灵，桌面与开始菜单会同时创建快捷方式。</li>
               </ol>
             </div>
             <div class="guide-note">
-              安装器依赖下载具备自动重试与镜像回退：包索引优先使用清华镜像，失败后回退 PyPI；Python 运行时来自 python.org，失败后回退华为云镜像。安装结束前会执行完整运行库校验，只有在所有必需模块与依赖一致性检查通过后才会判定为安装成功。
+              安装包在构建阶段完成运行库校验；安装时只做文件释放与快捷方式创建。首次启动不再下载 Python 或 pip 依赖。
             </div>
             <div class="guide-card">
               <h3>静默安装（可选）</h3>
-              <p>在需要批量部署或脚本化安装时，可以使用 NSIS 静默参数，并指定安装目录：</p>
-              <pre class="guide-code" style="margin-bottom:12px">BlueSpirit-Setup.exe /S /D=C:\BlueSpirit</pre>
-              <p><code>/S</code> 表示静默安装，<code>/D=</code> 后紧跟目标目录且不带引号。目录必须以当前用户可写的路径开头。</p>
+              <p>在需要批量部署或脚本化安装时，可以使用 Inno Setup 静默参数，并指定安装目录：</p>
+              <pre class="guide-code" style="margin-bottom:12px">BlueSpirit-Setup.exe /VERYSILENT /SUPPRESSMSGBOXES /DIR="C:\BlueSpirit"</pre>
+              <p><code>/VERYSILENT</code> 表示静默安装，<code>/DIR=</code> 指定目标目录。目录必须在当前用户可写的位置。</p>
             </div>
           </section>
 
@@ -162,10 +162,10 @@ Get-FileHash -Algorithm SHA256 .\BlueSpirit-Setup.exe</pre>
             <ul class="guide-list">
               <li>桌面上的<strong>「蓝灵 BlueSpirit」</strong>快捷方式。</li>
               <li>开始菜单 <code>BlueSpirit</code> 分组中的<strong>「蓝灵 BlueSpirit」</strong>。</li>
-              <li>直接运行 <code>%LOCALAPPDATA%\BlueSpirit\BlueSpirit\runtime\python\pythonw.exe "%LOCALAPPDATA%\BlueSpirit\BlueSpirit\main.py"</code>。</li>
+              <li>直接运行 <code>%LOCALAPPDATA%\BlueSpirit\App\BlueSpirit.exe</code>。</li>
             </ul>
             <div class="guide-note">
-              首次启动会创建数据目录、镜头库索引与默认工作区，镜头库共 1,488 条定义会在打开镜头库时全部载入，其中已验证可用的条目直接恢复缓存，其余条目按需实例化。
+              首次启动会创建数据目录、镜头库索引与默认工作区，主镜头库共 1,000 条会在打开镜头库时全部载入，其中已验证可用的条目直接恢复缓存，其余条目按需实例化。
             </div>
           </section>
 
@@ -176,14 +176,14 @@ Get-FileHash -Algorithm SHA256 .\BlueSpirit-Setup.exe</pre>
               <h3>安装目录（默认）</h3>
               <table class="guide-table">
                 <tr><th>路径</th><th>内容</th></tr>
-                <tr><td><code>%LOCALAPPDATA%\BlueSpirit\BlueSpirit\main.py</code></td><td>程序入口</td></tr>
-                <tr><td><code>%LOCALAPPDATA%\BlueSpirit\BlueSpirit\app\</code></td><td>界面、核心模块、光场调控与光学计算资源</td></tr>
-                <tr><td><code>%LOCALAPPDATA%\BlueSpirit\BlueSpirit\resources\</code></td><td>镜头资源与设计模板</td></tr>
-                <tr><td><code>%LOCALAPPDATA%\BlueSpirit\BlueSpirit\runtime\python\</code></td><td>独立 Python 3.13.12 运行环境（不占用系统 Python）</td></tr>
-                <tr><td><code>%LOCALAPPDATA%\BlueSpirit\Setup\install.log</code></td><td>安装日志</td></tr>
-                <tr><td><code>%LOCALAPPDATA%\BlueSpirit\Uninstall.exe</code></td><td>卸载程序</td></tr>
+                <tr><td><code>%LOCALAPPDATA%\BlueSpirit\App\BlueSpirit.exe</code></td><td>程序入口</td></tr>
+                <tr><td><code>%LOCALAPPDATA%\BlueSpirit\App\_internal\app\</code></td><td>界面、核心模块、光场调控与光学计算资源</td></tr>
+                <tr><td><code>%LOCALAPPDATA%\BlueSpirit\App\_internal\resources\</code></td><td>镜头资源与设计模板</td></tr>
+                <tr><td><code>%LOCALAPPDATA%\BlueSpirit\App\_internal\</code></td><td>随包的 Python 运行时、Qt、Optiland、VTK 与科学计算依赖</td></tr>
+                <tr><td><code>%TEMP%\Setup Log*.txt</code></td><td>Inno Setup 安装日志（如启用）</td></tr>
+                <tr><td><code>%LOCALAPPDATA%\BlueSpirit\unins000.exe</code></td><td>卸载程序</td></tr>
               </table>
-              <p>安装完成后整体占用约 1.5 GiB，其中绝大多数来自 Qt 与科学计算依赖的独立运行环境。</p>
+              <p>安装完成后整体占用约 1.4 GiB，其中绝大多数来自 Qt、VTK 与科学计算运行时。</p>
             </div>
             <div class="guide-card">
               <h3>用户数据目录</h3>
@@ -247,7 +247,7 @@ Get-FileHash -Algorithm SHA256 .\BlueSpirit-Setup.exe</pre>
             <div class="guide-card">
               <h3>启动时没有反应或闪退</h3>
               <p>可在命令提示符中运行入口脚本查看真实报错：</p>
-              <pre class="guide-code" style="margin-bottom:0">"%LOCALAPPDATA%\BlueSpirit\BlueSpirit\runtime\python\python.exe" "%LOCALAPPDATA%\BlueSpirit\BlueSpirit\main.py"</pre>
+              <pre class="guide-code" style="margin-bottom:0">"%LOCALAPPDATA%\BlueSpirit\App\BlueSpirit.exe"</pre>
             </div>
 
             <div class="guide-card">
