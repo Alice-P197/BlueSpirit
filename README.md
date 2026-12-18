@@ -1,5 +1,7 @@
 # 蓝灵 BlueSpirit
 
+> 更多项目与工具入口：[小黑喵HUB](https://alice-p197.github.io/)
+
 蓝灵是面向光学设计与光场调控的 Windows AI 工作台。
 
 ## 下载
